@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+/* Card style */
+.card {
+  @apply bg-slate-800 rounded-xl border border-slate-700 p-6 shadow-lg;
+}
+
+/* Stat card */
+.stat-card {
+  @apply card flex flex-col gap-2;
+}
+.stat-value {
+  @apply text-3xl font-bold text-white;
+}
+.stat-label {
+  @apply text-sm text-slate-400;
+}
+.stat-change {
+  @apply text-sm font-medium;
+}
+.stat-change.positive {
+  @apply text-emerald-400;
+}
+.stat-change.negative {
+  @apply text-red-400;
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+.badge-green {
+  @apply badge bg-emerald-500/20 text-emerald-400;
+}
+.badge-red {
+  @apply badge bg-red-500/20 text-red-400;
+}
+.badge-blue {
+  @apply badge bg-blue-500/20 text-blue-400;
+}
+.badge-yellow {
+  @apply badge bg-yellow-500/20 text-yellow-400;
+}
+
+/* Leaflet map overrides for dark theme */
+.leaflet-container {
+  background: #1e293b !important;
+}
+.leaflet-control-zoom a {
+  background: #334155 !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+.leaflet-popup-content-wrapper {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-radius: 0.75rem !important;
+}
+.leaflet-popup-tip {
+  background: #1e293b !important;
+}
